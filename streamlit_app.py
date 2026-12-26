@@ -72,75 +72,159 @@ QUICK_PROMPTS = [
     ("Classics & Philosophy", "classic literature philosophy meaning life"),
 ]
 
-# ---------- Ink & Sage Editorial Theme Styles ----------
+# ---------- Fable-Inspired Theme Styles (Pearl #F7F4EE • Graphite #292229 • Iris #4D0C98) ----------
 st.markdown(
     """
     <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@600;700&display=swap');
 
     html, body, [class*="css"] {
         font-family: 'Inter', 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, sans-serif;
-        color: #1F2421;
+        color: #292229;
     }
     .stApp {
-        background-color: #F4F4EE;
+        background-color: #F7F4EE;
     }
     section[data-testid="stSidebar"] {
-        background-color: #EAECE4 !important;
-        border-right: 1px solid #D5DBD0;
+        background-color: #EFEAE1 !important;
+        border-right: 1px solid #E2DBD0;
     }
     .block-container {
-        padding-top: 1.4rem;
+        padding-top: 1.25rem;
         padding-bottom: 3rem;
         max-width: 1240px;
     }
-    .hero-banner {
-        background: linear-gradient(125deg, #1F2F28 0%, #2F5D50 62%, #3E6E5E 100%);
-        color: #F7F8F3;
-        padding: 1.75rem 2.15rem;
-        border-radius: 16px;
-        margin-bottom: 1.25rem;
-        border: 1px solid #264B40;
-        box-shadow: 0 12px 28px -14px rgba(31, 36, 33, 0.38);
+    /* Pill-shaped Fable buttons */
+    .stButton > button {
+        border-radius: 999px !important;
+        font-weight: 600 !important;
+        border-color: #D7D0C6 !important;
+        transition: transform 0.12s ease, box-shadow 0.15s ease, background-color 0.15s ease;
     }
-    .hero-title {
-        font-family: 'Playfair Display', Georgia, serif;
-        font-size: 2.1rem;
-        font-weight: 700;
-        margin: 0 0 0.35rem 0;
-        color: #FFFFFF;
-        letter-spacing: -0.01em;
+    .stButton > button:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(41, 34, 41, 0.10);
     }
-    .hero-subtitle {
-        font-size: 0.96rem;
-        color: #E3EAE4;
-        margin: 0;
-        line-height: 1.55;
+    .stButton > button[kind="primary"] {
+        background-color: #292229 !important;
+        color: #FFFFFF !important;
+        border: 1px solid #292229 !important;
     }
-    .hero-stats {
+    .stButton > button[kind="primary"]:hover {
+        background-color: #4D0C98 !important;
+        border-color: #4D0C98 !important;
+    }
+    /* Fable Editorial Hero with Cover Shelf Ribbon */
+    .fable-hero {
+        background: #FFFFFF;
+        border: 1px solid #E6DFD5;
+        border-radius: 26px;
+        padding: 1.9rem 2.1rem 1.55rem 2.1rem;
+        margin-bottom: 1.15rem;
+        box-shadow: 0 12px 32px -18px rgba(35, 8, 65, 0.18);
+        position: relative;
+        overflow: hidden;
+    }
+    .fable-hero-top {
         display: flex;
         flex-wrap: wrap;
-        gap: 0.55rem;
-        margin-top: 1rem;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1.4rem;
     }
-    .hero-pill {
-        background: rgba(244, 244, 238, 0.14);
-        border: 1px solid rgba(244, 244, 238, 0.25);
-        color: #F7F8F3;
-        padding: 0.28rem 0.72rem;
+    .fable-hero-copy {
+        flex: 1 1 420px;
+        min-width: 0;
+    }
+    .fable-eyebrow {
+        display: inline-block;
+        background: #EDDEFF;
+        color: #4D0C98;
+        font-size: 0.76rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        padding: 0.28rem 0.8rem;
         border-radius: 999px;
-        font-size: 0.8rem;
-        font-weight: 500;
+        margin-bottom: 0.65rem;
     }
+    .hero-title {
+        font-family: 'Fraunces', 'Noto Serif Devanagari', Georgia, serif;
+        font-size: 2.35rem;
+        font-weight: 700;
+        margin: 0 0 0.45rem 0;
+        color: #070607;
+        line-height: 1.1;
+        letter-spacing: -0.025em;
+    }
+    .hero-subtitle {
+        font-size: 0.98rem;
+        color: #4B4649;
+        margin: 0;
+        line-height: 1.55;
+        max-width: 560px;
+    }
+    .fable-cover-mosaic {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.55rem;
+        flex: 0 1 390px;
+        padding: 0.4rem 0;
+    }
+    .mosaic-cover {
+        width: 72px;
+        height: 108px;
+        object-fit: cover;
+        border-radius: 10px;
+        border: 2px solid #FFFFFF;
+        box-shadow: 0 10px 20px -8px rgba(35, 8, 65, 0.35);
+    }
+    .mosaic-cover.m1 { transform: rotate(-6deg) translateY(6px); }
+    .mosaic-cover.m2 { transform: rotate(-2deg) translateY(-4px); width: 78px; height: 118px; }
+    .mosaic-cover.m3 { transform: rotate(2deg) translateY(-8px); width: 82px; height: 124px; z-index: 2; }
+    .mosaic-cover.m4 { transform: rotate(5deg) translateY(-2px); width: 76px; height: 114px; }
+    .mosaic-cover.m5 { transform: rotate(8deg) translateY(8px); }
+    /* Fable Pastel Bento Strip */
+    .fable-bento {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0.65rem;
+        margin-top: 1.25rem;
+    }
+    @media (max-width: 768px) {
+        .fable-bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .bento-tile {
+        border-radius: 16px;
+        padding: 0.72rem 0.95rem;
+        border: 1px solid rgba(41, 34, 41, 0.08);
+    }
+    .bento-iris { background: #EDDEFF; color: #230841; }
+    .bento-amber { background: #FFF6DB; color: #634C04; }
+    .bento-olive { background: #E9F3CE; color: #364702; }
+    .bento-rose { background: #FFEAEF; color: #6D1D3F; }
+    .bento-val {
+        font-family: 'Fraunces', Georgia, serif;
+        font-size: 1.38rem;
+        font-weight: 700;
+        line-height: 1.1;
+    }
+    .bento-lbl {
+        font-size: 0.75rem;
+        font-weight: 600;
+        opacity: 0.82;
+        margin-top: 0.15rem;
+    }
+    /* Fable Book Cards */
     .book-card-wrap {
         background: #FFFFFF;
-        border: 1px solid #D5DBD0;
-        border-radius: 14px;
-        padding: 1rem 1.15rem;
+        border: 1px solid #E6DFD5;
+        border-radius: 20px;
+        padding: 1.05rem 1.2rem;
         margin-bottom: 0.65rem;
-        box-shadow: 0 2px 10px rgba(31, 36, 33, 0.04);
+        box-shadow: 0 4px 16px -8px rgba(41, 34, 41, 0.10);
         display: flex;
-        gap: 1.1rem;
+        gap: 1.15rem;
         align-items: flex-start;
     }
     .book-cover-img {
@@ -148,17 +232,17 @@ st.markdown(
         min-width: 88px;
         height: 132px;
         object-fit: cover;
-        border-radius: 8px;
-        background: #E6E9E0;
-        border: 1px solid #D5DBD0;
-        box-shadow: 0 3px 8px rgba(31, 36, 33, 0.14);
+        border-radius: 10px;
+        background: #F1ECE3;
+        border: 1px solid #E1DDD6;
+        box-shadow: 0 6px 14px -6px rgba(41, 34, 41, 0.28);
     }
     .book-cover-fallback {
         width: 88px;
         min-width: 88px;
         height: 132px;
-        border-radius: 8px;
-        background: linear-gradient(155deg, #1F3E35 0%, #2F5D50 58%, #48796A 100%);
+        border-radius: 10px;
+        background: linear-gradient(150deg, #230841 0%, #4D0C98 62%, #9042E9 100%);
         color: #FFFFFF;
         display: flex;
         flex-direction: column;
@@ -166,19 +250,16 @@ st.markdown(
         align-items: center;
         padding: 0.5rem;
         text-align: center;
-        font-family: 'Playfair Display', Georgia, serif;
+        font-family: 'Fraunces', 'Noto Serif Devanagari', Georgia, serif;
         font-size: 0.78rem;
         font-weight: 600;
         line-height: 1.25;
-        box-shadow: 0 3px 8px rgba(47, 93, 80, 0.25);
+        box-shadow: 0 6px 14px -6px rgba(77, 12, 152, 0.35);
     }
     .book-cover-fallback.lang-hin {
-        background: linear-gradient(155deg, #7C4E12 0%, #B7791F 60%, #D69E2E 100%);
+        background: linear-gradient(150deg, #B84208 0%, #F25B0E 58%, #FAC826 100%);
     }
-    .book-body {
-        flex: 1;
-        min-width: 0;
-    }
+    .book-body { flex: 1; min-width: 0; }
     .book-top-row {
         display: flex;
         justify-content: space-between;
@@ -187,26 +268,27 @@ st.markdown(
         flex-wrap: wrap;
     }
     .book-title {
-        font-family: 'Playfair Display', 'Noto Sans Devanagari', Georgia, serif;
-        font-size: 1.16rem;
+        font-family: 'Fraunces', 'Noto Serif Devanagari', Georgia, serif;
+        font-size: 1.18rem;
         font-weight: 700;
-        color: #1F2421;
+        color: #070607;
         margin: 0;
-        line-height: 1.3;
+        line-height: 1.25;
+        letter-spacing: -0.01em;
     }
     .book-author {
         font-size: 0.9rem;
-        color: #59635C;
-        margin: 0.18rem 0 0.5rem 0;
+        color: #746E72;
+        margin: 0.2rem 0 0.52rem 0;
         font-weight: 500;
     }
     .match-pill {
-        background: #E6EFEA;
-        color: #234A3F;
-        border: 1px solid #C2D4C9;
-        padding: 0.2rem 0.65rem;
+        background: #EDDEFF;
+        color: #4D0C98;
+        border: 1px solid #CCA7F7;
+        padding: 0.22rem 0.72rem;
         border-radius: 999px;
-        font-size: 0.78rem;
+        font-size: 0.76rem;
         font-weight: 700;
         white-space: nowrap;
     }
@@ -217,73 +299,83 @@ st.markdown(
         margin-bottom: 0.48rem;
     }
     .chip {
-        padding: 0.16rem 0.55rem;
+        padding: 0.18rem 0.6rem;
         border-radius: 999px;
-        font-size: 0.74rem;
+        font-size: 0.73rem;
         font-weight: 600;
         display: inline-block;
     }
-    .chip-hin { background: #FEF3C7; color: #78350F; border: 1px solid #FDE68A; }
-    .chip-eng { background: #E6EFEA; color: #234A3F; border: 1px solid #C2D4C9; }
-    .chip-other { background: #E8F0EE; color: #1E4E4A; border: 1px solid #BBD5CE; }
-    .chip-genre { background: #F4F4EE; color: #3D453F; border: 1px solid #D5DBD0; }
-    .chip-reason { background: #F7F2E7; color: #7C5214; border: 1px solid #E9D9B8; font-weight: 500; }
+    .chip-hin { background: #FFF6DB; color: #7A5E06; border: 1px solid #F4D46F; }
+    .chip-eng { background: #EDDEFF; color: #4D0C98; border: 1px solid #CCA7F7; }
+    .chip-other { background: #E4F5FF; color: #00479B; border: 1px solid #7AC3ED; }
+    .chip-genre { background: #F7F4EE; color: #4B4649; border: 1px solid #E1DDD6; }
+    .chip-reason { background: #FFEFE3; color: #A63C06; border: 1px solid #F7D1B6; font-weight: 500; }
     .book-meta {
-        font-size: 0.82rem;
-        color: #59635C;
-        margin-bottom: 0.4rem;
+        font-size: 0.81rem;
+        color: #746E72;
+        margin-bottom: 0.42rem;
     }
     .book-links {
         display: flex;
-        gap: 0.6rem;
+        gap: 0.55rem;
         flex-wrap: wrap;
-        margin-top: 0.45rem;
+        margin-top: 0.48rem;
     }
     .book-link-btn {
         font-size: 0.78rem;
         font-weight: 600;
         text-decoration: none;
-        padding: 0.25rem 0.68rem;
-        border-radius: 7px;
-        border: 1px solid #C8D0C2;
-        color: #1F2421 !important;
-        background: #F4F4EE;
+        padding: 0.28rem 0.82rem;
+        border-radius: 999px;
+        border: 1px solid #D7D0C6;
+        color: #292229 !important;
+        background: #F7F4EE;
     }
     .book-link-btn:hover {
-        background: #E6E9E0;
+        background: #292229;
+        color: #FFFFFF !important;
         text-decoration: none;
     }
     .book-link-amazon {
-        background: #FEF3C7;
-        border-color: #E8C772;
-        color: #78350F !important;
+        background: #FFF6DB;
+        border-color: #F4D46F;
+        color: #634C04 !important;
+    }
+    .book-link-amazon:hover {
+        background: #FAC826;
+        color: #070607 !important;
     }
     .profile-box {
         background: #FFFFFF;
-        border: 1px solid #D5DBD0;
-        border-radius: 12px;
-        padding: 1rem 1.2rem;
+        border: 1px solid #E6DFD5;
+        border-radius: 20px;
+        padding: 1.1rem 1.3rem;
         margin-bottom: 1rem;
+        box-shadow: 0 4px 14px -8px rgba(41, 34, 41, 0.08);
     }
     .reader-shelf-card {
         background: #FFFFFF;
-        border: 1px solid #D5DBD0;
-        border-left: 5px solid #2F5D50;
-        border-radius: 10px;
-        padding: 0.85rem 1rem;
-        margin-bottom: 0.55rem;
-        box-shadow: 0 2px 8px rgba(31, 36, 33, 0.04);
+        border: 1px solid #E6DFD5;
+        border-left: 6px solid #4D0C98;
+        border-radius: 16px;
+        padding: 0.95rem 1.15rem;
+        margin-bottom: 0.65rem;
+        box-shadow: 0 4px 14px -8px rgba(35, 8, 65, 0.12);
     }
     .small-note {
         font-size: 0.82rem;
-        color: #59635C;
+        color: #746E72;
     }
     button[data-baseweb="tab"] {
         font-weight: 600;
-        color: #465049;
+        color: #746E72;
+        font-size: 0.92rem;
     }
     button[data-baseweb="tab"][aria-selected="true"] {
-        color: #2F5D50 !important;
+        color: #4D0C98 !important;
+    }
+    div[data-baseweb="tab-highlight"] {
+        background-color: #4D0C98 !important;
     }
     </style>
     """,
@@ -563,23 +655,47 @@ def main() -> None:
         f"📖 **{len(recent_reads)}** recent reads saved"
     )
 
-    # ---------- Hero Banner (Ink & Sage Editorial) ----------
+    # ---------- Hero Banner (Fable-Inspired Editorial Card + Cover Mosaic + Bento Strip) ----------
     lang_map = {l["language_code"]: l["count"] for l in stats["languages"]}
     hindi_cnt = lang_map.get("hin", 0)
     english_cnt = lang_map.get("eng", 0)
     other_cnt = max(0, stats["total_books"] - hindi_cnt - english_cnt)
 
+    # Pull 5 real book covers from SQLite (mixing Hindi & English like Fable's cover ribbon!)
+    mosaic_eng = [b for b in db.get_all_books(languages=["eng"], primary_language_only=True, limit=20) if b.get("cover_url")]
+    mosaic_hin = [b for b in db.get_all_books(languages=["hin"], primary_language_only=True, limit=20) if b.get("cover_url")]
+    mosaic_picks = []
+    if mosaic_eng:
+        mosaic_picks.append(mosaic_eng[0])
+    if mosaic_hin:
+        mosaic_picks.append(mosaic_hin[0])
+    if len(mosaic_eng) > 1:
+        mosaic_picks.append(mosaic_eng[1])
+    if len(mosaic_hin) > 1:
+        mosaic_picks.append(mosaic_hin[1])
+    if len(mosaic_eng) > 2:
+        mosaic_picks.append(mosaic_eng[2])
+    mosaic_html = "".join(
+        f'<img src="{html.escape(b["cover_url"])}" alt="{html.escape(b["title"])}" class="mosaic-cover m{idx}" />'
+        for idx, b in enumerate(mosaic_picks[:5], start=1)
+    )
+
     hero_html = "".join(
         [
-            '<div class="hero-banner">',
-            '<h1 class="hero-title">BookWise &mdash; Personal Reading Sanctuary</h1>',
-            '<p class="hero-subtitle">Your quiet <strong>Ink &amp; Sage</strong> library: import &amp; read full PDFs like printed books, explore by <strong>emotion &amp; goal</strong>, and discover published titles across <strong>Hindi, English &amp; world languages</strong>.</p>',
-            '<div class="hero-stats">',
-            f'<span class="hero-pill">📚 {stats["total_books"]:,} Books</span>',
-            f'<span class="hero-pill">🇮🇳 {hindi_cnt:,} Hindi (हिन्दी)</span>',
-            f'<span class="hero-pill">🇬🇧 {english_cnt:,} English</span>',
-            f'<span class="hero-pill">📕 {len(pdf_books)} PDF Books</span>',
-            f'<span class="hero-pill">📖 {len(recent_reads)} Recent Reads</span>',
+            '<div class="fable-hero">',
+            '<div class="fable-hero-top">',
+            '<div class="fable-hero-copy">',
+            '<span class="fable-eyebrow">BookWise &bull; Personal Reading Sanctuary</span>',
+            '<h1 class="hero-title">The modern sanctuary for every reader.</h1>',
+            '<p class="hero-subtitle">Organize the books you own, read imported PDFs like printed editions, and match stories to your exact emotion &mdash; across <strong>Hindi, English &amp; world languages</strong>.</p>',
+            '</div>',
+            f'<div class="fable-cover-mosaic">{mosaic_html}</div>',
+            '</div>',
+            '<div class="fable-bento">',
+            f'<div class="bento-tile bento-iris"><div class="bento-val">{stats["total_books"]:,}</div><div class="bento-lbl">Published Books in Library</div></div>',
+            f'<div class="bento-tile bento-amber"><div class="bento-val">{hindi_cnt:,}</div><div class="bento-lbl">Hindi (हिन्दी) Titles</div></div>',
+            f'<div class="bento-tile bento-olive"><div class="bento-val">{english_cnt:,}</div><div class="bento-lbl">English &amp; +{other_cnt} Global</div></div>',
+            f'<div class="bento-tile bento-rose"><div class="bento-val">{len(pdf_books)} / {len(recent_reads)}</div><div class="bento-lbl">PDF Desk / Recent Reads</div></div>',
             '</div>',
             '</div>',
         ]
@@ -796,7 +912,7 @@ def main() -> None:
         # Highlight banner for active goal or emotion (zero-indentation compact HTML)
         banner_html = "".join(
             [
-                f'<div style="background:{active_profile.accent_bg};border:1px solid {active_profile.accent_border};border-radius:12px;padding:0.95rem 1.2rem;margin:0.85rem 0 0.75rem 0;">',
+                f'<div style="background:{active_profile.accent_bg};border:1px solid {active_profile.accent_border};border-radius:20px;padding:1.05rem 1.35rem;margin:0.9rem 0 0.85rem 0;">',
                 f'<div style="font-size:1.12rem;font-weight:700;color:{active_profile.accent_fg};margin-bottom:0.2rem;">{active_profile.icon} {html.escape(active_profile.label)}</div>',
                 f'<div style="font-size:0.92rem;color:#1E293B;font-weight:500;">{html.escape(active_profile.tagline)}</div>',
                 f'<div style="font-size:0.82rem;color:#475569;margin-top:0.2rem;">{html.escape(active_profile.help_text)}</div>',
@@ -910,7 +1026,7 @@ def main() -> None:
     with tab_pdf_reader:
         st.markdown("#### 📕 My Printed-Book PDF Reader")
         st.caption(
-            "Import any PDF book (English, Hindi, scanned or text) and read every page on warm **Ink & Sage** book paper — "
+            "Import any PDF book (English, Hindi, scanned or text) and read every page on warm **Fable Pearl** book paper — "
             "scroll continuously, drag to move, open a **2-page hardcover spread**, or read in **reflowed serif literary typography**."
         )
 
@@ -1011,13 +1127,13 @@ def main() -> None:
                     '<div class="reader-shelf-card">',
                     '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.6rem;">',
                     '<div>',
-                    f'<div style="font-family:\'Playfair Display\',Georgia,serif;font-size:1.15rem;font-weight:700;color:#1F2421;">{html.escape(active_pdf["title"])}</div>',
-                    f'<div style="font-size:0.84rem;color:#59635C;">by {html.escape(active_pdf["author"])} &nbsp;&bull;&nbsp; {lang_lbl} &nbsp;&bull;&nbsp; {total_pages} pages &nbsp;&bull;&nbsp; {format_file_size(int(active_pdf.get("file_size") or 0))} &nbsp;&bull;&nbsp; {len(bookmarks)} bookmarks &nbsp;&bull;&nbsp; {len(notes)} notes</div>',
+                    f'<div style="font-family:\'Playfair Display\',Georgia,serif;font-size:1.15rem;font-weight:700;color:#292229;">{html.escape(active_pdf["title"])}</div>',
+                    f'<div style="font-size:0.84rem;color:#746E72;">by {html.escape(active_pdf["author"])} &nbsp;&bull;&nbsp; {lang_lbl} &nbsp;&bull;&nbsp; {total_pages} pages &nbsp;&bull;&nbsp; {format_file_size(int(active_pdf.get("file_size") or 0))} &nbsp;&bull;&nbsp; {len(bookmarks)} bookmarks &nbsp;&bull;&nbsp; {len(notes)} notes</div>',
                     '</div>',
                     f'<span class="match-pill">Page {cur_page} of {total_pages} ({pct_done}%)</span>',
                     '</div>',
-                    '<div style="height:6px;background:#E6E9E0;border-radius:999px;margin-top:0.6rem;overflow:hidden;">',
-                    f'<div style="height:100%;width:{pct_done}%;background:#2F5D50;border-radius:999px;"></div>',
+                    '<div style="height:6px;background:#EDE7DC;border-radius:999px;margin-top:0.6rem;overflow:hidden;">',
+                    f'<div style="height:100%;width:{pct_done}%;background:#4D0C98;border-radius:999px;"></div>',
                     '</div>',
                     '</div>',
                 ]

@@ -16,6 +16,17 @@ from book_database import BookDatabase
 PDF_STORAGE_DIR = Path(__file__).resolve().parent / "personal_pdfs"
 
 PAPER_STYLES: Dict[str, Dict[str, str]] = {
+    "fable_pearl": {
+        "label": "Fable Pearl Paper",
+        "desk_bg": "#ECE6DC",
+        "paper_bg": "#FCFAF6",
+        "paper_border": "#DDD5C9",
+        "text_color": "#292229",
+        "muted_color": "#746E72",
+        "accent": "#4D0C98",
+        "img_filter": "sepia(0.05) contrast(0.99) brightness(0.99)",
+        "gutter": "linear-gradient(90deg, rgba(41,34,41,0.0) 0%, rgba(41,34,41,0.06) 44%, rgba(41,34,41,0.19) 50%, rgba(41,34,41,0.06) 56%, rgba(41,34,41,0.0) 100%)",
+    },
     "ink_sage": {
         "label": "Ink & Sage Paper",
         "desk_bg": "#E6E9E0",
@@ -50,13 +61,13 @@ PAPER_STYLES: Dict[str, Dict[str, str]] = {
         "gutter": "linear-gradient(90deg, rgba(51,38,26,0.0) 0%, rgba(51,38,26,0.08) 44%, rgba(51,38,26,0.24) 50%, rgba(51,38,26,0.08) 56%, rgba(51,38,26,0.0) 100%)",
     },
     "night": {
-        "label": "Night Lamp (Dark)",
-        "desk_bg": "#111312",
-        "paper_bg": "#1C201E",
-        "paper_border": "#2E3531",
-        "text_color": "#E6EAE6",
-        "muted_color": "#9BA69E",
-        "accent": "#7CB89F",
+        "label": "Night Lamp (Graphite)",
+        "desk_bg": "#151116",
+        "paper_bg": "#211B24",
+        "paper_border": "#3A303E",
+        "text_color": "#F3EEF5",
+        "muted_color": "#B3A7B8",
+        "accent": "#CCA7F7",
         "img_filter": "invert(0.90) hue-rotate(180deg) brightness(0.94) contrast(0.95)",
         "gutter": "linear-gradient(90deg, rgba(0,0,0,0.0) 0%, rgba(0,0,0,0.25) 44%, rgba(0,0,0,0.62) 50%, rgba(0,0,0,0.25) 56%, rgba(0,0,0,0.0) 100%)",
     },
@@ -241,7 +252,25 @@ def extract_page_blocks(file_path: str | Path, page_num: int) -> List[str]:
             # Skip standalone page numbers at footer
             if re.fullmatch(r"[\-\u2013\u2014\s]*\d+[\-\u2013\u2014\s]*", txt):
                 continue
-            cleaned.append(txt)
+            flat = " ".join(ln.strip() for ln in txt.splitlines() if ln.strip())
+            starts_lower = bool(flat) and flat[0].islower()
+            is_heading_like = (
+                not starts_lower
+                and len(flat) <= 55
+                and not flat.endswith((".", "!", "?", "।", "”", '"', ",", ";", ":"))
+                and len(cleaned) < 2
+            )
+            prev_is_heading = (
+                len(cleaned) <= 2
+                and bool(cleaned)
+                and len(cleaned[-1]) <= 55
+                and not cleaned[-1].endswith((".", "!", "?", "।", "”", '"'))
+            )
+            # Merge continuation prose blocks emitted per-line by PyMuPDF into real paragraphs
+            if cleaned and not is_heading_like and not prev_is_heading and (starts_lower or not cleaned[-1].endswith((".", "!", "?", "।", "”", '"'))):
+                cleaned[-1] = cleaned[-1] + " " + flat
+            else:
+                cleaned.append(flat)
         return cleaned
     finally:
         doc.close()
@@ -300,13 +329,13 @@ def build_printed_scroll_html(
     book: Dict[str, Any],
     start_page: int,
     end_page: int,
-    paper_style_key: str = "ink_sage",
+    paper_style_key: str = "fable_pearl",
     zoom_pct: int = 100,
     dpi: int = 140,
     height_px: int = 760,
 ) -> str:
     """Build a smooth, tactile scrollable stack of printed book pages with pan/zoom."""
-    style = PAPER_STYLES.get(paper_style_key, PAPER_STYLES["ink_sage"])
+    style = PAPER_STYLES.get(paper_style_key, PAPER_STYLES["fable_pearl"])
     title = html.escape(str(book.get("title") or "Untitled Book"))
     author = html.escape(str(book.get("author") or ""))
     total = int(book.get("total_pages") or 1)
@@ -389,7 +418,7 @@ def build_printed_scroll_html(
     padding: 16px 20px 14px 24px;
     position: relative;
     box-shadow:
-      -6px 0 0 rgba(47, 93, 80, 0.08) inset,
+      -6px 0 0 rgba(77, 12, 152, 0.08) inset,
       0 14px 28px -14px rgba(20, 24, 21, 0.28),
       0 3px 8px rgba(20, 24, 21, 0.10);
   }}
@@ -465,12 +494,12 @@ def build_printed_scroll_html(
 def build_open_spread_html(
     book: Dict[str, Any],
     left_page: int,
-    paper_style_key: str = "ink_sage",
+    paper_style_key: str = "fable_pearl",
     dpi: int = 145,
     height_px: int = 690,
 ) -> str:
     """Build a realistic two-page open hardcover book spread with center spine shadow."""
-    style = PAPER_STYLES.get(paper_style_key, PAPER_STYLES["ink_sage"])
+    style = PAPER_STYLES.get(paper_style_key, PAPER_STYLES["fable_pearl"])
     title = html.escape(str(book.get("title") or "Untitled Book"))
     author = html.escape(str(book.get("author") or ""))
     total = int(book.get("total_pages") or 1)
@@ -501,7 +530,7 @@ def build_open_spread_html(
     padding: 20px 18px;
   }}
   .hardcover {{
-    background: #2C332E;
+    background: #292229;
     padding: 8px 10px 12px 10px;
     border-radius: 8px;
     box-shadow: 0 22px 42px -14px rgba(15, 20, 17, 0.45), 0 4px 12px rgba(0,0,0,0.22);
@@ -582,13 +611,13 @@ def build_open_spread_html(
 def build_literary_text_html(
     book: Dict[str, Any],
     page_num: int,
-    paper_style_key: str = "ink_sage",
+    paper_style_key: str = "fable_pearl",
     font_size_px: int = 18,
     line_height: float = 1.8,
     height_px: int = 680,
 ) -> str:
     """Typeset extracted PDF text onto a calm, serif printed-book page with drop cap."""
-    style = PAPER_STYLES.get(paper_style_key, PAPER_STYLES["ink_sage"])
+    style = PAPER_STYLES.get(paper_style_key, PAPER_STYLES["fable_pearl"])
     title = html.escape(str(book.get("title") or "Untitled Book"))
     author = html.escape(str(book.get("author") or ""))
     total = int(book.get("total_pages") or 1)
